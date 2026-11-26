@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171321">
+<title>The Chronicles of Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d8b66b;--gold2:#f2d99a;--ink:#241b18;--paper:#ead9b7;--muted:#b9a783;--night:#171321}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#f2e8d2;background:radial-gradient(ellipse at 50% 0%,#39304a 0%,#1d1929 48%,#100e18 100%);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(#e7c77c 0.7px,transparent .7px);background-size:33px 33px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(980px,92vw);margin:auto;padding:28px 0 60px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px;letter-spacing:.13em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:9px}
+.tiny-seal{width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.music-btn,.quiet-btn{border:1px solid #776747;background:#211d2b;color:#e9d7ad;padding:9px 13px;border-radius:30px;font-size:14px}
+.hero{text-align:center;padding:66px 10px 42px}
+.eyebrow{color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font-size:13px}
+h1{font-family:'Uncial Antiqua','IM Fell English',serif;font-weight:400;font-size:clamp(34px,7vw,68px);line-height:1.1;color:var(--gold2);text-shadow:0 0 24px #c49b4c42;margin:18px 0}
+.subtitle{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(20px,3vw,27px);color:#e6d5b4}
+.hero-copy{max-width:590px;margin:20px auto;color:#c9bea9;font-size:19px;line-height:1.5}
+.rule{width:160px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
+.primary{background:linear-gradient(135deg,#f0d99e,#b68a43);border:0;color:#211a18;padding:13px 25px;border-radius:3px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 5px 22px #0006}
+.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.screen{display:none;animation:fade .55s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.section-title{text-align:center;font-family:'IM Fell English',serif;color:var(--gold2);font-size:34px;font-weight:400;margin:20px 0 8px}
+.section-note{text-align:center;color:#c7b99d;font-size:18px;margin:0 0 25px}
+.progress-shell{max-width:570px;margin:0 auto 28px}
+.progress-label{display:flex;justify-content:space-between;color:#d8c69f;font-size:15px;margin-bottom:8px}
+.progress-track{height:7px;background:#3a3342;border:1px solid #65563d;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a97932,#f2d99a);box-shadow:0 0 14px #e7bf67;transition:width .5s}
+.seal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.chapter{position:relative;min-height:130px;border:1px solid #65563d;background:linear-gradient(145deg,#2b2635,#1d1927);border-radius:7px;padding:15px 9px;color:#e8dcc2;text-align:center;transition:.25s}
+.chapter:not(:disabled):hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 24px #0005}
+.chapter:disabled{opacity:.43;cursor:not-allowed;filter:saturate(.5)}
+.chapter .num{font-size:12px;letter-spacing:.18em;color:#bda36d;text-transform:uppercase}
+.chapter .chapter-name{display:block;font-family:'IM Fell English',serif;font-size:17px;line-height:1.15;margin:9px 0}
+.chapter .seal{width:33px;height:33px;margin:8px auto 0;border:1px solid #89764f;border-radius:50%;display:grid;place-items:center;color:#8f7b55;font-size:17px}
+.chapter.solved{border-color:#d7b15e;background:linear-gradient(145deg,#3b3024,#25202a);box-shadow:inset 0 0 20px #d7b15e12}
+.chapter.solved .seal{background:radial-gradient(circle,#f5dc9b,#a87832);color:#382512;border-color:#ffe3a2;box-shadow:0 0 17px #e6bc5d9c}
+.chapter.current{border-color:#d7b15e;box-shadow:0 0 0 1px #d7b15e55,0 0 20px #d7b15e18}
+.paper{color:var(--ink);background:radial-gradient(ellipse at 30% 15%,#f5e8c9,#dfc99e 80%);border:1px solid #a78b5b;box-shadow:0 18px 45px #0006;max-width:720px;margin:26px auto;padding:clamp(23px,5vw,48px);position:relative}
+.paper:before{content:"";position:absolute;inset:9px;border:1px solid #b69a69;pointer-events:none;opacity:.65}
+.paper-inner{position:relative}
+.chapter-kicker{text-align:center;color:#795c31;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.paper h2{text-align:center;font-family:'IM Fell English',serif;font-size:clamp(28px,5vw,40px);font-weight:400;margin:10px 0 2px}
+.paper h3{text-align:center;font-size:15px;letter-spacing:.2em;color:#805e32;font-weight:600;margin:0 0 25px}
+.paper p{font-size:20px;line-height:1.48;margin:12px 0}
+.paper .mystery-label{font-family:'IM Fell English',serif;font-size:24px;margin-top:25px}
+.question{font-style:italic}
+.answer-area{display:flex;gap:9px;margin-top:20px}
+.answer-area input{min-width:0;flex:1;background:#f7edda;border:1px solid #9d8152;border-radius:3px;padding:12px 13px;color:#241b18;font-size:18px;outline:none}
+.answer-area input:focus{box-shadow:0 0 0 2px #b88b48}
+.feedback{min-height:26px;font-size:17px;margin-top:9px;color:#7b2e23}
+.feedback.good{color:#41602e}
+.paper-actions{display:flex;justify-content:space-between;gap:12px;margin-top:23px;align-items:center}
+.text-btn{background:none;border:0;color:#6f542e;text-decoration:underline;font-size:17px}
+.final-seal{width:104px;height:104px;margin:20px auto;border:2px solid #b68a43;border-radius:50%;display:grid;place-items:center;font-size:46px;color:#9b6e2e;box-shadow:0 0 30px #c59a4e55}
+.final-note{font-family:'IM Fell English',serif;font-style:italic;font-size:24px!important;text-align:center}
+.ending-photo-wrap{text-align:center;margin:22px auto 26px}
+.ending-photo-wrap img{max-width:100%;height:auto;border-radius:8px;border:2px solid #b68a43;box-shadow:0 10px 28px rgba(36,27,24,.35)}
+.footer{text-align:center;color:#857b70;font-size:14px;margin-top:42px}
+.hidden{display:none!important}
+@media(max-width:620px){.wrap{padding-top:18px}.hero{padding:48px 6px 30px}.seal-grid{grid-template-columns:repeat(2,1fr);gap:10px}.chapter{min-height:118px}.topline{font-size:11px}.paper p{font-size:19px}.answer-area{flex-direction:column}.answer-area .primary{width:100%}.paper-actions{flex-wrap:wrap}}
+@media(min-width:621px) and (max-width:850px){.seal-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<audio id="bgMusic" src="main.mp3" loop preload="auto"></audio>
+<div class="wrap">
+  <div class="topline">
+    <div class="brand"><span class="tiny-seal">✦</span><span>A story written in the stars</span></div>
+    <button class="music-btn" id="musicToggle" type="button" aria-pressed="false">♫ Begin the music</button>
+  </div>
+
+  <section class="screen active" id="welcome">
+    <div class="hero">
+      <div class="eyebrow">A private little adventure · Est. 2015</div>
+      <h1>The Chronicles<br>of Us</h1>
+      <div class="subtitle">Eleven chapters. One love story.</div>
+      <div class="rule"></div>
+      <p class="hero-copy">Some stories are found in books. Ours is hidden in memories — in college corridors, little surprises, unexpected moments and the miles between two hearts.</p>
+      <p class="hero-copy">Dear you, an adventure awaits. Solve each mystery to unlock the next chapter. Every answer will bring you closer to the final surprise.</p>
+      <button class="primary" id="beginBtn">Begin your journey ✦</button>
+      <div class="rule"></div>
+      <div class="subtitle" style="font-size:18px">Made with love, your Vicks ❤️</div>
+    </div>
+  </section>
+
+  <section class="screen" id="chapters">
+    <h2 class="section-title">The Memory Archive</h2>
+    <p class="section-note">Each golden seal marks a memory you have unlocked.</p>
+    <div class="progress-shell">
+      <div class="progress-label"><span>Your journey</span><span id="progressText">0 of 11 seals</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="seal-grid" id="chapterGrid"></div>
+    <p class="footer">The next chapter opens when the previous mystery is solved.</p>
+  </section>
+
+  <section class="screen" id="mystery">
+    <button class="text-btn" id="backBtn">← Back to the archive</button>
+    <article class="paper">
+      <div class="paper-inner">
+        <div class="chapter-kicker" id="chapterKicker"></div>
+        <h2 id="chapterTitle"></h2>
+        <h3 id="chapterSubtitle"></h3>
+        <div id="storyText"></div>
+        <div class="mystery-label">Your mystery ✧</div>
+        <p class="question" id="questionText"></p>
+        <div class="answer-area">
+          <input id="answerInput" type="text" autocomplete="off" autocapitalize="characters" placeholder="Whisper your answer here…" aria-label="Your answer">
+          <button class="primary" id="submitAnswer">Unlock</button>
+        </div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="paper-actions">
+          <span style="font-size:15px;color:#795c31" id="hintText">A memory is waiting to be found.</span>
+          <button class="text-btn hidden" id="nextBtn">Continue to the next chapter →</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="screen" id="ending">
+    <div class="hero">
+      <div class="eyebrow">The final seal has been earned</div>
+      <h1 style="font-size:clamp(34px,6vw,58px)">The End…<br>and a new beginning</h1>
+      <div class="final-seal">✦</div>
+      <div class="subtitle">You did it. All eleven memories are yours.</div>
+      <div class="paper" style="text-align:left">
+        <div class="paper-inner">
+          <div class="chapter-kicker">A little something for you</div>
+          <div class="ending-photo-wrap">
+            <img src="our-photo.jpg" alt="Us">
+          </div>
+          <h2>To my favourite person,</h2>
+          <p><strong>Hi ektu &lt;3 a very happy birthday to you my baby,</strong></p>
+          <p>I wish all your wishes come true and bhagwan ki kripa tujhpe hamesha rhe, tu hamesha khush rhe or healthy rhe, bhagwan tujhe health, wealth or peace sb kuch de, tu hmesha strong rhe or sweet bhi rhe......</p>
+          <p><strong>I love you, from first time we met to till the end</strong></p>
+          <div class="rule"></div>
+          <p>You have just travelled through pieces of our story — from where it began to all the little moments that made it ours.</p>
+          <p>Even with an ocean between India and the UK, you are part of my everyday world. I wanted to give you something fun, but more than that, I wanted you to relive these memories with me.</p>
+          <p class="final-note">Your magical gift is…</p>
+          <h2 style="color:#8c642b;font-family:'Uncial Antiqua',serif">YouTube Premium ♡</h2>
+          <p style="text-align:center">A little gift for all the songs, stories and videos you love.</p>
+          <div class="rule"></div>
+          <p class="final-note">The best chapter is still the one we're writing.</p>
+          <p style="text-align:center;font-size:18px">With all my love,<br><strong>From India to you, in the UK.</strong></p>
+        </div>
+      </div>
+      <button class="quiet-btn" id="replayBtn">Read our story again</button>
+    </div>
+  </section>
+  <div class="footer">✧ The Chronicles of Us · A little magic, made with love ✧</div>
+</div>
+<script>
+const chapters = [
+{title:"Where our story began",sub:"THE BEGINNING",story:"2015. Noida. Second year.\n\nSomewhere between lectures, corridors and ordinary college days, two people crossed paths. Neither knew that this ordinary meeting would become the beginning of an extraordinary story.",question:"I was studying at a place whose name would eventually become part of our story. We met in our second year, in the year 2015.\n\nFind the name of that college and the year.",answer:["NIET2015"]},
+{title:"The beauty of your silence",sub:"THE FIRST FEELING",story:"I didn't fall for the person who spoke the most. I noticed the one who carried a strange kind of peace. Your silence had a language of its own, and your brilliance made it even more beautiful.",question:"Two qualities made you different from everyone else. One was the calmness you carried without saying much. The other was the brilliance of your mind.\n\nCombine those two qualities into one expression.",answer:["QUIETBRILLIANCE"]},
+{title:"The question I was waiting to ask",sub:"THE PROPOSAL",story:"By our third year, my heart had already made its decision. But there was one thing left to do: tell you.",question:"Think of the month when I finally gathered the courage to express my feelings. It was somewhere around two consecutive dates: the 9th and the 10th.\n\nFind the month and those two dates, then put them together.",answer:["NOV0910"]},
+{title:"The language of my hands",sub:"THE LITTLE THINGS",story:"You had a funny little reason to ask me for my notes. Maybe it wasn't just the information written on those pages that you wanted. Maybe there was something else you enjoyed looking at.\n\nSometimes, the most ordinary things become someone's favourite.",question:"Remember those days when you used to ask me for my notes. After looking at them, you would compliment something about the way I wrote.\n\nWhat was that one thing you always admired about my writing?",answer:["HANDWRITING"]},
+{title:"A journey, an accident, a first kiss",sub:"THE FIRST KISS",story:"Some moments are planned. Some are written by fate. Our first kiss belonged to the second kind. An unexpected moment at a place where thousands of people begin their journeys every day.",question:"Remember the place where our first accidental kiss happened. Not the city, not the destination, but the place itself.\n\nWhere did that unexpected first kiss happen?",answer:["METRO"]},
+{title:"The person who believed in me",sub:"THE NEW BEGINNING",story:"Love isn't always about holding hands. Sometimes it's about holding someone's confidence when they are unsure of themselves.\n\nYou encouraged me when I was at Cognizant and helped me find the courage to change my professional journey. Your referral eventually opened a new door for me.",question:"I left one professional chapter and entered another, with your encouragement and referral helping me along the way.\n\nWhich company became my next chapter?",answer:["COFORGE"]},
+{title:"A blessing I still carry",sub:"THE GIFT",story:"Some gifts are valuable because of what they cost. Others are precious because of who gave them.\n\nYou gave me something divine, and I still keep it with me.",question:"Identify the deity represented by the gift that has stayed with me all these years.",answer:["GANESHA"]},
+{title:"The ₹200 secret",sub:"THE UNFORGETTABLE ADVENTURE",story:"Every love story has its serious moments. And then there are the moments that make you laugh even years later.\n\nA romantic moment, an unexpected security guard, and a little negotiation worth ₹200!",question:"Which place in Delhi witnessed this unforgettable episode? Remember the village, and remember the amount that saved our day.",answer:["HKV200"]},
+{title:"The first girl on my bike",sub:"THE LITTLE SURPRISE",story:"There are some firsts that stay special, no matter how many years pass.\n\nI still remember the day you sat behind me on my bike. You were the first girl I ever took along like that.\n\nAnd I remember wanting to make that moment a little sweeter, so I gifted you something.\n\nIt wasn't expensive. It was just a little chocolate, but the memory stayed.",question:"What was the first sweet thing I gifted you when you became the first girl to sit behind me on my bike?\n\nFind the answer in one word.",answer:["CHOCOLATE"]},
+{title:"Nineteen days in another world",sub:"THE DISTANCE",story:"Distance had put an ocean between us, but finally we had nineteen days that belonged to us.\n\nA birthday cake kept frozen, rajma chawal made by you, and ordinary moments that became priceless.",question:"Find the country where we shared those nineteen precious days. Think of the place where your birthday surprise and your cooking became unforgettable.",answer:["UK19DAYS"]},
+{title:"A birthday, a home, a memory",sub:"THE MOST PERSONAL CHAPTER",story:"A birthday can bring presents, candles and wishes. But sometimes, it gives us memories that stay with us forever.\n\nIn a home in Alpha 2, we shared something for the very first time. Something that we have our own special two-letter name for it.",question:"Remember what we did for the first time on my birthday, in Alpha 2.\n\nWe don't usually call it by its usual name. We have our own two-letter abbreviation for it.\n\nWhat are those two letters?",answer:["GP"]}
+];
+const STORAGE_KEY="chronicles-of-us-progress-v1";
+let solved = [];
+let current = 0;
+let musicOn = false;
+try{solved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]").filter(n=>Number.isInteger(n)&&n>=0&&n<11)}catch(e){solved=[]}
+const $=id=>document.getElementById(id);
+const audio=$("bgMusic");
+const toggleBtn=$("musicToggle");
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(solved))}
+function updateGrid(){
+ $("chapterGrid").innerHTML="";
+ chapters.forEach((c,i)=>{
+  const unlocked=i===0||solved.includes(i-1), done=solved.includes(i);
+  const b=document.createElement("button");b.className="chapter"+(done?" solved":"")+(unlocked&&!done?" current":"");b.disabled=!unlocked;
+  b.innerHTML=`<span class="num">Chapter ${String(i+1).padStart(2,"0")}</span><span class="chapter-name">${c.title}</span><span class="seal">${done?"✦":unlocked?"✧":"🔒"}</span>`;
+  b.addEventListener("click",()=>openChapter(i));$("chapterGrid").appendChild(b);
+ });
+ $("progressText").textContent=`${solved.length} of 11 seals`;
+ $("progressFill").style.width=(solved.length/11*100)+"%";
+}
+function openChapter(i){
+ current=i;const c=chapters[i];
+ $("chapterKicker").textContent=`CHAPTER ${String(i+1).padStart(2,"0")} · A MEMORY`;
+ $("chapterTitle").textContent=c.title;$("chapterSubtitle").textContent=c.sub;
+ $("storyText").innerHTML=c.story.split("\n\n").map(p=>`<p>${escapeHtml(p)}</p>`).join("");
+ $("questionText").innerHTML=c.question.split("\n\n").map(p=>`<p>${escapeHtml(p)}</p>`).join("");
+ $("answerInput").value="";$("feedback").textContent="";$("feedback").className="feedback";
+ $("nextBtn").classList.toggle("hidden",!solved.includes(i));
+ $("submitAnswer").disabled=solved.includes(i);$("submitAnswer").textContent=solved.includes(i)?"Unlocked":"Unlock";
+ $("hintText").textContent=solved.includes(i)?"This memory is safely in your diary.":"Take your time. The memories will guide you.";
+ show("mystery");setTimeout(()=>$("answerInput").focus(),350);
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function checkAnswer(){
+ const entered=$("answerInput").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+ const correct=chapters[current].answer.some(a=>a.toUpperCase().replace(/[^A-Z0-9]/g,"")===entered);
+ if(correct){
+  if(!solved.includes(current)){solved.push(current);solved.sort((a,b)=>a-b);save()}
+  $("feedback").textContent="✦ The memory is yours. A golden seal has been earned!";
+  $("feedback").className="feedback good";$("nextBtn").classList.remove("hidden");
+  $("submitAnswer").disabled=true;$("submitAnswer").textContent="Unlocked";
+  $("hintText").textContent="One more beautiful memory has found its place.";
+  updateGrid();
+ }else{
+  $("feedback").textContent="Not quite, my love. Think back to the memory and try again.";
+  $("feedback").className="feedback";$("answerInput").select();
+ }
+}
+function continueNext(){
+ if(solved.length===11){show("ending");return}
+ const next=current+1;
+ if(next<11){openChapter(next)}else{show("chapters")}
+}
+$("beginBtn").addEventListener("click",()=>{updateGrid();show("chapters")});
+$("backBtn").addEventListener("click",()=>{updateGrid();show("chapters")});
+$("submitAnswer").addEventListener("click",checkAnswer);
+$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
+$("nextBtn").addEventListener("click",continueNext);
+$("replayBtn").addEventListener("click",()=>{updateGrid();show("chapters")});
+updateGrid();
+async function startMusic(){
+ try{
+  await audio.play();
+  musicOn=true;
+  toggleBtn.textContent="♫ Music is playing";
+  toggleBtn.setAttribute("aria-pressed","true");
+ }catch(e){
+  console.log("Audio playback failed:",e);
+ }
+}
+function stopMusic(){
+ audio.pause();
+ musicOn=false;
+ toggleBtn.textContent="♫ Play the music";
+ toggleBtn.setAttribute("aria-pressed","false");
+}
+toggleBtn.addEventListener("click",()=>{if(musicOn){stopMusic()}else{startMusic()}});
+</script>
+</body>
+</html>
